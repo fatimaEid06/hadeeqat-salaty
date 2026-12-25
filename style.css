@@ -1,0 +1,76 @@
+:root{--bg:#f7f5ee;--paper:#fffefa;--ink:#34443b;--muted:#829087;--sage:#7d9b85;--sage-dark:#587863;--line:#e9e8df;--lav:#eee9f6;--lav-deep:#9182ae;--shadow:0 12px 35px rgba(62,76,64,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+.app-shell{width:min(100%,560px);margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+.topbar,.section-heading,.next-prayer,.garden-footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.topbar{margin-bottom:18px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:24px;margin-bottom:0;letter-spacing:-.5px}
+h1 span{color:var(--sage)}
+h2{font-size:19px;margin-bottom:0}
+h3{font-size:23px;margin:5px 0 0}
+.eyebrow{font-size:11px;letter-spacing:.4px;color:var(--sage-dark);margin-bottom:6px;font-weight:700}
+.muted{color:var(--muted);font-size:13px;line-height:1.8}
+.welcome-card{background:linear-gradient(125deg,#e8eee5,#f2f0e8);border-radius:23px;padding:19px;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.welcome-card h2{font-size:18px;margin-bottom:5px}
+.welcome-card p:last-child{margin-bottom:0}
+.streak-chip{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+.streak-chip span{color:#c59d56}.streak-chip strong{font-size:22px}.streak-chip small{font-size:9px;color:var(--muted)}
+.mode-button{border:1px solid #ded9e9;background:#f1edf7;color:#77678f;border-radius:14px;padding:10px 11px;font-size:11px;max-width:125px;line-height:1.6}
+.panel{background:var(--paper);border:1px solid rgba(226,227,217,.75);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.section-heading{margin-bottom:16px}
+.location-tag,.garden-count{font-size:10px;color:var(--muted);background:#f3f4ee;border-radius:20px;padding:7px 10px;white-space:nowrap}
+.next-prayer{background:#f5f7f1;border-radius:16px;padding:14px;margin-bottom:13px}
+.countdown-wrap{text-align:left;direction:ltr}.countdown-wrap strong{font-size:22px;color:var(--sage-dark);font-variant-numeric:tabular-nums}.countdown-wrap small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.prayer-times{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.prayer-time{background:#faf9f4;border-radius:12px;padding:10px 3px;text-align:center;border:1px solid transparent}
+.prayer-time.active{border-color:#a9c1ad;background:#edf3eb}
+.prayer-time.done{background:#eff4eb}
+.prayer-time span{display:block;font-size:10px;color:var(--muted);margin-bottom:5px}
+.prayer-time strong{font-size:12px;direction:ltr;display:block}
+.prayer-time em{font-style:normal;font-size:9px;color:var(--sage-dark);display:block;margin-top:4px}
+.tiny-note{font-size:10px;color:#9a9e94;line-height:1.7;margin:12px 0 0}
+.garden-art{height:220px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 75%,#f3f2e8 0%,#fbfaf5 60%);border-radius:18px;overflow:hidden}
+.garden-art svg{width:100%;height:100%;max-width:370px}
+.garden-footer{font-size:10px;color:var(--muted);margin-top:12px}
+.primary-button{width:100%;border:0;border-radius:15px;padding:15px;background:var(--sage);color:white;font-weight:700;box-shadow:0 7px 16px rgba(105,140,113,.18);transition:transform .15s,opacity .15s}
+.primary-button:active{transform:scale(.985)}
+.primary-button:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+.action-panel{text-align:center}
+.action-panel .section-heading{text-align:right}
+.action-panel .muted{margin:7px 0 14px}
+.secondary-button{margin-top:16px;background:var(--lav-deep)}
+.hidden{display:none!important}
+.archive-list{display:grid;gap:9px}
+.archive-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#faf9f4;border-radius:13px;padding:12px}
+.archive-item strong{font-size:12px;display:block;margin-bottom:4px}
+.archive-item small{font-size:10px;color:var(--muted)}
+.archive-flowers{font-size:21px;white-space:nowrap}
+.empty-state{text-align:center;padding:12px 0;margin:0}
+.dhikr-panel{background:#f4f0f8;border-color:#e8e0f0}
+.dhikr-panel .eyebrow{color:#82739d}
+.dhikr-card{margin:15px 0;background:rgba(255,255,255,.7);border-radius:18px;padding:20px;text-align:center}
+.dhikr-card p{color:#77678f;margin-bottom:10px}.dhikr-card strong{display:block;font-size:38px;color:#77678f;margin-bottom:14px;font-variant-numeric:tabular-nums}
+.dhikr-card .primary-button{background:#9182ae}
+.text-button{display:block;border:0;background:transparent;color:#82739d;padding:12px;margin:3px auto;font-size:12px}
+footer{text-align:center;color:#a1a69b;font-size:10px;padding:8px}
+.modal{position:fixed;inset:0;background:rgba(35,45,39,.45);display:flex;align-items:center;justify-content:center;padding:18px;z-index:10}
+.modal-card{position:relative;width:min(100%,420px);background:var(--paper);border-radius:23px;padding:25px 20px;box-shadow:0 20px 70px rgba(0,0,0,.18);max-height:90vh;overflow:auto}
+.modal-card h2{margin-bottom:12px}
+.close-button{position:absolute;left:14px;top:12px;border:0;background:#f2f1eb;border-radius:50%;width:30px;height:30px;font-size:20px;color:var(--muted)}
+.gentle-reminder{font-size:12px;line-height:2;color:#727e74;background:#f4f5ef;padding:12px;border-radius:13px;margin:12px 0 17px}
+.modal-card label{font-size:12px;font-weight:700}
+.affirmation-phrase{font-size:13px;line-height:1.9;color:var(--sage-dark);background:#edf3eb;border:1px dashed #c8d7c8;border-radius:12px;padding:12px;margin:9px 0}
+.modal-card input{width:100%;border:1px solid #dfe4db;border-radius:12px;padding:13px;outline:none;margin:5px 0}
+.modal-card input:focus{border-color:var(--sage)}
+.match-hint{font-size:10px;color:var(--muted);min-height:18px}
+.match-hint.valid{color:var(--sage-dark)}
+.modal-actions{display:grid;gap:5px}
+body.rest-mode{--bg:#f5f1f8;--paper:#fffaff;--ink:#443b52;--sage:#9a8ab5;--sage-dark:#76658f;--line:#e9e1ef;--shadow:0 12px 35px rgba(93,76,113,.07)}
+body.rest-mode .welcome-card{background:linear-gradient(125deg,#eee8f5,#f8f2f8)}
+body.rest-mode .streak-chip{background:#fffaff}
+@keyframes bloom{from{opacity:0;transform:scale(.15)}to{opacity:1;transform:scale(1)}}
+.flower{transform-origin:center;animation:bloom .65s cubic-bezier(.2,.8,.2,1) both}
+@media(min-width:500px){.app-shell{padding-top:28px}.panel{padding:21px}.garden-art{height:245px}}

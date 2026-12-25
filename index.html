@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5ee">
+  <meta name="description" content="حديقة صلاتي، رفيق هادئ للمواظبة على الصلاة والذكر.">
+  <title>حديقة صلاتي</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">رفيقك اليومي</p>
+        <h1>حديقة صلاتي <span>✿</span></h1>
+      </div>
+      <button id="modeButton" class="mode-button" type="button">بدء فترة العذر الشرعي</button>
+    </header>
+
+    <section class="welcome-card">
+      <div class="welcome-copy">
+        <p id="todayLabel" class="muted">اليوم</p>
+        <h2 id="greeting">كل صلاة بذرة طمأنينة</h2>
+        <p id="modeDescription">خطوة صغيرة بصدق، تصنع فرقاً كبيراً.</p>
+      </div>
+      <div class="streak-chip"><span>✦</span><strong id="dayCount">1</strong><small>يوم في الحديقة</small></div>
+    </section>
+
+    <section id="prayerSection" class="panel prayer-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">مواقيت اليوم</p><h2>على موعد مع السكينة</h2></div>
+        <span class="location-tag">ببا · بني سويف</span>
+      </div>
+      <div class="next-prayer">
+        <div><span id="nextPrayerLabel" class="muted">الصلاة القادمة</span><h3 id="nextPrayerName">الفجر</h3></div>
+        <div class="countdown-wrap"><strong id="countdown">--:--:--</strong><small id="countdownCaption">متبقي على الصلاة</small></div>
+      </div>
+      <div id="prayerTimes" class="prayer-times"></div>
+      <p class="tiny-note">المواقيت تقديرية وفق زوايا الطريقة المصرية (الفجر 19.5° والعشاء 17.5°)، وقد تختلف دقائق عن التقويم المحلي.</p>
+    </section>
+
+    <section id="gardenSection" class="panel garden-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">مساحتك الخاصة</p><h2>حديقة اليقين</h2></div>
+        <span class="garden-count" id="flowerCount">0 / 5</span>
+      </div>
+      <div id="garden" class="garden-art" aria-label="حديقة تنمو مع الصلوات"></div>
+      <div class="garden-footer"><span>كل صلاة تؤدينها تترك أثراً جميلاً 🌱</span><span id="gardenProgress">بذرتك الأولى في انتظارك</span></div>
+    </section>
+
+    <section id="actionSection" class="panel action-panel">
+      <div class="section-heading"><div><p class="eyebrow">خطوتك التالية</p><h2 id="actionTitle">هل أديتِ الصلاة؟</h2></div></div>
+      <p id="actionText" class="muted">سجّلي صلاتك بعد أدائها، وازرعي وردة جديدة في حديقتك.</p>
+      <button id="prayButton" class="primary-button" type="button">أديت الصلاة</button>
+      <p id="outsideWindow" class="tiny-note hidden">لا توجد صلاة في وقتها الآن. يمكنك متابعة الصلاة القادمة من المواقيت بالأعلى.</p>
+    </section>
+
+    <section id="dhikrSection" class="panel dhikr-panel hidden">
+      <p class="eyebrow">وضع السكون والذكر</p>
+      <h2>القلب يظل قريباً 🌙</h2>
+      <p class="muted">خذي وقتك في الذكر والدعاء، من غير ضغط أو عدّاد للإنجاز.</p>
+      <div class="dhikr-card">
+        <p id="dhikrText">سبحان الله وبحمده</p>
+        <strong id="dhikrCount">0</strong>
+        <button id="tasbeehButton" class="primary-button" type="button">سبّحي</button>
+        <button id="resetTasbeeh" class="text-button" type="button">تصفير العداد</button>
+      </div>
+      <button id="endPeriodButton" class="primary-button secondary-button" type="button">انتهت الفترة / بدء حديقة جديدة</button>
+    </section>
+
+    <section class="panel archive-panel">
+      <div class="section-heading"><div><p class="eyebrow">ذكريات النمو</p><h2>معرض الحدائق السابقة</h2></div><span id="archiveCount" class="location-tag">0 حديقة</span></div>
+      <div id="archiveList" class="archive-list"><p class="muted empty-state">ستظهر حدائقك المكتملة هنا، لتشاهدي أثر خطواتك.</p></div>
+    </section>
+
+    <footer>رفقاً بنفسكِ، فالثبات يُبنى يوماً بعد يوم 🤍</footer>
+  </main>
+
+  <div id="confirmationModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button id="closeModal" class="close-button" type="button" aria-label="إغلاق">×</button>
+      <p class="eyebrow">تثبيت خطوة جميلة</p>
+      <h2 id="modalTitle">تأكيد أداء الصلاة</h2>
+      <p class="gentle-reminder">الصدق مع الله ومع النفس أساس العبادة. لا تسجّلي الصلاة إلا بعد أدائها، وإن لم تتمكني اليوم فابدئي من جديد برفق.</p>
+      <label id="affirmationLabel" for="affirmationInput">اكتبي العبارة التالية كما هي:</label>
+      <p id="affirmationPhrase" class="affirmation-phrase"></p>
+      <input id="affirmationInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتبي العبارة هنا">
+      <p id="matchHint" class="match-hint" aria-live="polite">اكتبي العبارة المطابقة لتفعيل زر الحفظ.</p>
+      <button id="savePrayerButton" class="primary-button" type="button" disabled>تأكيد وحفظ</button>
+    </div>
+  </div>
+
+  <div id="periodModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="periodModalTitle">
+    <div class="modal-card">
+      <p class="eyebrow">مساحة هادئة لكِ</p>
+      <h2 id="periodModalTitle">بدء فترة السكون؟</h2>
+      <p class="gentle-reminder">سيتم حفظ ملخص الحديقة الحالية في المعرض، ثم يتوقف تتبع الصلوات ويظهر لكِ ورد ذكر خفيف. يمكنكِ العودة وبدء حديقة جديدة وقتما تشائين.</p>
+      <div class="modal-actions"><button id="confirmPeriod" class="primary-button" type="button">بدء فترة السكون</button><button id="cancelPeriod" class="text-button" type="button">رجوع</button></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
